@@ -159,8 +159,17 @@ The Go60's managed runtime state lives in
 [config/go60.toml](config/go60.toml). Runtime TOML declares its logical
 5×14 matrix and carries the persisted policy for both pointing devices; the
 current policy makes device 0 (the left trackpad) scroll and device 1 (the
-right trackpad) move the cursor. If only one Rynk USB device is connected, the
-Go60 recipes autodetect it:
+right trackpad) move the cursor.
+
+Both Go60 pads follow held mouse speed keys whenever their active mode moves
+the cursor. In Glide4RMK or Rynkbench, choose **Pick Key → Mouse → Speed while
+held**. Hold `MouseAccel0` for ¼×, `MouseAccel1` for ½× or `MouseAccel2` for
+2× the layer's speed. On the right pad's 2× base setting, for example,
+`MouseAccel1` gives 1× movement. The fastest held key wins. Releasing the last
+key restores the layer's speed. Scrolling and key gestures stay unchanged.
+The corresponding runtime TOML key names are `KC_ACL0`, `KC_ACL1` and `KC_ACL2`.
+
+The Go60 recipes autodetect a single connected Rynk USB device.
 
     just go60-diff
     just go60-apply
