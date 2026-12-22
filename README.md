@@ -301,6 +301,23 @@ The final hardware driver caps each color channel at 230/255 (about 90%).
 
 The battery bars intentionally use five segments.
 
+### Custom RGB effects
+
+Back up the live layout with `just show` before updating firmware. An RMK
+update can erase saved settings and Bluetooth pairings. Flash both halves
+from the same release, then restore your layout before testing lighting.
+
+In Rynkbench, open **Layout properties → RGB Studio**, paste a trusted
+ambient effect, and choose **Run on keyboard**. If the Custom selection
+is in the draft, choose **Send**. Keep the effect source separately.
+The compiled program lives on the keyboard outside the layout export.
+
+To check the loaded program and the right half's lighting state, run
+`./bin/moergo-control --usb lighting program` and
+`./bin/moergo-control --usb lighting replica-status`. If the halves agree
+but one stays dark, check its USB power, the lighting policy and brightness.
+A layer light can also cover the effect.
+
 ## Agent attention lighting
 
 This repository also provides `rmk-attentiond`, a small local daemon that maps
